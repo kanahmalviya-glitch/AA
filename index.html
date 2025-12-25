@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Sweetie Harshi 💗</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f08080;
+            --bg-color: #fce4ec;
+            --envelope-dark: #e67373;
+        }
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; 
+            padding-bottom: 100px; /* Envelope sits comfortably low for mobile */
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #fce4ec 0%, #f8bbd0 100%);
+            touch-action: manipulation;
+        }
+        
+        /* Snow & Stars */
+        .snow-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .snowflake {
+            position: absolute; background-color: white; border-radius: 50%;
+            opacity: 0.8; animation: fall linear infinite;
+        }
+        .star {
+            position: absolute; background: white; border-radius: 50%;
+            opacity: 0; animation: twinkle 2s infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+        @keyframes fall { to { transform: translateY(110vh); } }
+
+        .container {
+            display: flex; flex-direction: column; align-items: center;
+            z-index: 10; width: 100%;
+        }
+        
+        .envelope-wrapper {
+            position: relative; width: 280px; height: 180px;
+            background-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+        
+        .envelope-wrapper::before {
+            content: ""; position: absolute; top: 0; z-index: 5;
+            border-top: 90px solid var(--primary);
+            border-left: 140px solid transparent; border-right: 140px solid transparent;
+            transform-origin: top; transition: transform 0.5s ease-in-out, z-index 0.2s 0.2s;
+        }
+        
+        .front {
+            position: absolute; width: 0; height: 0; z-index: 10;
+            border-bottom: 100px solid var(--envelope-dark);
+            border-left: 140px solid transparent; border-right: 140px solid transparent;
+            bottom: 0;
+        }
+        
+        .front-sides { position: absolute; width: 100%; height: 100%; z-index: 9; }
+        .front-sides::before, .front-sides::after {
+            content: ""; position: absolute; bottom: 0; width: 0; height: 0;
+            border-top: 90px solid transparent; border-bottom: 90px solid transparent;
+        }
+        .front-sides::before { left: 0; border-left: 140px solid var(--primary); }
+        .front-sides::after { right: 0; border-right: 140px solid var(--primary); }
+        
+        .letter {
+            position: absolute; top: 5px; left: 5px; width: 270px; height: 170px;
+            background-color: #fffdf5; z-index: 2;
+            transition: transform 0.8s ease-in-out, height 0.8s ease-in-out;
+            padding: 15px; box-sizing: border-box; overflow-y: auto; border-radius: 2px;
+        }
+        
+        .text { font-family: 'Dancing Script', cursive; font-size: 15px; color: #444; line-height: 1.6; }
+        
+        .envelope-label {
+            position: absolute; bottom: 15px; width: 100%; text-align: center;
+            color: white; font-family: 'Dancing Script', cursive; font-size: 16px;
+            z-index: 15; transition: opacity 0.3s;
+        }
+
+        /* Animation Classes */
+        .open .envelope-wrapper::before { transform: rotateX(180deg); z-index: 1; }
+        .open .letter { transform: translateY(-280px); z-index: 12; height: 400px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        .open .envelope-label { opacity: 0; }
+        
+        .heart-particle {
+            position: fixed; bottom: -50px; font-size: 2rem;
+            animation: rise 3s forwards; z-index: 100;
+        }
+        @keyframes rise { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+
+        .buttons { margin-top: 50px; }
+        button {
+            padding: 12px 30px; margin: 8px; cursor: pointer;
+            background: var(--primary); color: white; border: none;
+            font-weight: bold; border-radius: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: all 0.2s;
+        }
+        button:active { transform: scale(0.9); }
+        
+        #wishMsg {
+            position: fixed; top: 15%; color: #d81b60;
+            font-family: 'Dancing Script', cursive; font-size: 26px;
+            text-align: center; width: 100%; opacity: 0; transition: opacity 1s;
+            z-index: 100; text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="snow-container" id="snow"></div>
+    <div id="wishMsg">For the one who owns my heart 💖</div>
+
+    <audio id="loveSong" loop preload="auto">
+        <source src="https://files.catbox.moe/0v7r2z.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="clickSound">
+        <source src="https://www.soundjay.com/buttons/button-16.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="mainContainer">
+        <div class="envelope-wrapper">
+            <div class="envelope-label">Open me, Harshi... 🥹💖</div>
+            <div class="letter">
+                <div class="text">
+                    <strong>Heyy Harshika 💗</strong>
+                    <p>My sweetie, I’m so sorry for whatever I did today, my darling 🥹. If I made you overthink or feel even a little sad… please believe me, sweetheart, that was never my intention 🫶.</p>
+                    <p>All I ever want is to see you happy with me, my Harshi 💖. Hamesha smiling, laughing, hasti‑khelti ✨. Because your smile, sweetie… it’s my favorite thing in this whole world 🥹💗. I can’t see you cry, my darling… it breaks me in ways I can’t explain 💔.</p>
+                    <p>I’ll protect you with all that I am, my sweetie, and I’ll treat you exactly the way my heart deserves you, my baby 🥹💖. I crave your name, darling, in every single breath of mine 🫠💗. In every heartbeat 💓. In every shadow of every night ⭐. You’ll always be mine, sweetheart, and only mine ♾️✨.</p>
+                    <p>I love you more than the stars love the night sky, my Harshi 💖🌌. More than the moon loves watching over the world 🌙. More than the sun loves the morning 🌞. You’re my first thought when I wake up, sweetie, my last thought when I fall asleep, my heartbeat in every silent moment 🫶. Being with you feels like fate whispered my name, darling, in a secret language only our hearts understand ⭐. Loving you makes me feel luckier than anyone alive, sweetheart 🍀💗. Every second with you feels intoxicating, addictive… like I can’t even breathe without you, my sweetie ✨. And staying with you is something I want for every version of my future ♾️💖.</p>
+                    <p>Harshika… my Harshi, you are my forever, my LOML 💖. I love you more than life itself, sweetheart, more than I can ever show, more than anyone could ever understand 🫶. ILYSM, Harshi 😭💗. Already being with you feels so perfect, my darling 🥹. I can’t wait to meet you, hold you, and live with you, sweetie 🫠💞. I just want to be with you… always 💖.</p>
+                    <p style="text-align: right; margin-top: 20px;"><strong>Forever yours,<br>Your baby 💖</strong></p>
+                </div>
+            </div>
+            <div class="front"></div>
+            <div class="front-sides"></div>
+        </div>
+        <div class="buttons">
+            <button id="openBtn">OPEN</button>
+            <button id="closeBtn">CLOSE</button>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('mainContainer');
+        const song = document.getElementById('loveSong');
+        const clickSound = document.getElementById('clickSound');
+        const openBtn = document.getElementById('openBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const snowContainer = document.getElementById('snow');
+        const wish = document.getElementById('wishMsg');
+
+        // Snowflake & Star creator
+        for(let i=0; i<80; i++) {
+            let type = Math.random() > 0.4 ? 'snowflake' : 'star';
+            let el = document.createElement('div');
+            el.className = type;
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.top = Math.random() * 100 + 'vh';
+            if(type === 'snowflake') {
+                el.style.width = el.style.height = Math.random() * 5 + 2 + 'px';
+                el.style.animationDuration = Math.random() * 3 + 2 + 's';
+                el.style.top = '-10px';
+            } else {
+                el.style.width = el.style.height = Math.random() * 3 + 1 + 'px';
+                el.style.animationDelay = Math.random() * 2 + 's';
+            }
+            snowContainer.appendChild(el);
+        }
+
+        // Music Force-Play Logic
+        openBtn.addEventListener('click', () => {
+            clickSound.play();
+            container.classList.add('open');
+            song.volume = 0.6; // Soft volume for Matthew Ifield
+            song.play().catch(e => console.log("Audio requires click first"));
+            createHearts();
+            wish.style.opacity = '1';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            clickSound.play();
+            container.classList.remove('open');
+            song.pause(); // Reset song
+            song.currentTime = 0;
+            createHearts();
+            wish.style.opacity = '0';
+        });
+
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-particle');
+                heart.innerHTML = '💗';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
